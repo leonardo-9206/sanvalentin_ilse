@@ -1,0 +1,208 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  max-width: 600px;
+  width: 95%;
+}
+
+.main-img {
+  width: 90%;       /* que ocupe casi todo el recuadro */
+  max-width: 420px; /* límite para que no se vea enorme */
+  margin-bottom: 15px;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+h1 {
+  margin-bottom: 25px;
+}
+
+.buttons {
+  position: relative;
+  height: 80px;
+}
+
+button {
+  padding: 12px 22px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#yesBtn {
+  background-color: #ff4d6d;
+  color: white;
+  margin-right: 10px;
+}
+
+#noBtn {
+  background-color: #ccc;
+  color: #333;
+  position: absolute;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.hidden {
+  display: none;
+}
+
+#message {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #ff4d6d;
+  font-weight: bold;
+}
+
+#hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 16px;
+  animation: floatUp 6s linear forwards;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-120vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.envelope-screen {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.envelope-img {
+  width: 320px;
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.25));
+}
+
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.open-btn {
+  padding: 12px 24px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background-color: #ff4d6d;
+  color: white;
+  transition: transform 0.2s ease;
+}
+
+.open-btn:hover {
+  transform: scale(1.1);
+}
+
+#burst-container {
+  position: absolute;
+  left: 30%;
+  top: 30%; /* Ajusta esto según tu imagen del sobre */
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+
+.burst-heart {
+  position: absolute;
+  font-size: 20px;
+  animation: burst 1.8s ease-out forwards;
+  opacity: 1;
+}
+
+@keyframes burst {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.envelope-open {
+  transform: scale(1.05);
+  transition: transform 0.2s ease;
+}
+
+#yesBtn {
+  transition: transform 0.3s ease, width 0.3s ease, height 0.3s ease;
+}
+
+.final-gif {
+  width: 180px;   /* ajusta según tu diseño */
+  margin-bottom: 10px;
+}
+
+#finalScreen {
+  text-align: center;
+}
+
+.final-card-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.final-card {
+  width: 90%;
+  max-width: 420px;
+}
+
+.overlay-gif {
+  position: absolute;
+  top: 33%;     /* ajusta según el espacio que dejaste en la tarjeta */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px; /* tamaño del gif */
+  pointer-events: none;
+}
+
