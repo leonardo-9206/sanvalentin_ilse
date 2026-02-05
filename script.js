@@ -49,7 +49,7 @@ const noMessages = [
 
 let noCount = 0;
 
-noBtn.addEventListener("mouseenter", () => {
+noBtn.addEventListener("click", () => {
     // 🔊 sonido cuando intenta decir no
   noSound.currentTime = 0;
   noSound.play();
